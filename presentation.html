@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقديم الموقع الجديد - رواسخ الأعمال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background: #ffffff;
+            color: #1A2332;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1A2332 0%, #2d3e50 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="2" height="2" fill="%2300BFA5" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #00BFA5;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            background: #009688;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 191, 165, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInSection 0.8s ease forwards;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1A2332;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: #00BFA5;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* Overview Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .overview-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-right: 4px solid #00BFA5;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .overview-card h3 {
+            color: #00BFA5;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .overview-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Pages Section */
+        .pages-grid {
+            display: grid;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .page-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 3px solid #00BFA5;
+        }
+
+        .page-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-card h3 {
+            color: #1A2332;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .page-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Features List */
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: #00BFA5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .feature-item p {
+            color: #1A2332;
+            font-weight: 500;
+        }
+
+        /* Requirements Section */
+        .requirements-list {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 40px;
+        }
+
+        .requirements-list ul {
+            list-style: none;
+        }
+
+        .requirements-list li {
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-right: 4px solid #E8621A;
+            border-radius: 8px;
+            color: #1A2332;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .requirements-list li:hover {
+            background: #fff5f0;
+            transform: translateX(-5px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1A2332;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #00BFA5;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInSection {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            section {
+                padding: 50px 20px;
+            }
+
+            .overview-grid,
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>تقديم الموقع الجديد لشركة رواسخ الأعمال</h1>
+            <p>نموذج أولي احترافي مبني على الهوية الحقيقية للشركة، يعكس رؤيتها وقيمها بتصميم عصري ومتجاوب</p>
+            <a href="https://rawasikh-company.onrender.com" target="_blank" class="btn-primary">زيارة الموقع</a>
+        </div>
+    </header>
+
+    <!-- Overview Section -->
+    <section class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">نظرة عامة على الموقع</h2>
+            <p class="section-subtitle">موقع احترافي متكامل مبني بأحدث التقنيات</p>
+
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <h3>التقنيات المستخدمة</h3>
+                    <p>مبني بـ React و Tailwind CSS لضمان أداء عالي وتجربة مستخدم سلسة</p>
+                </div>
+                <div class="overview-card">
+                    <h3>متعدد الصفحات</h3>
+                    <p>5 صفحات متكاملة تغطي جميع جوانب الشركة وخدماتها</p>
+                </div>
+                <div class="overview-card">
+                    <h3>تصميم متجاوب</h3>
+                    <p>يعمل بكفاءة على جميع الأجهزة من 300px حتى 2000px</p>
+                </div>
+                <div class="overview-card">
+                    <h3>دعم اللغة العربية</h3>
+                    <p>RTL كامل مع خط IBM Plex Sans Arabic الاحترافي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pages Section -->
+    <section class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">صفحات الموقع</h2>
+            <p class="section-subtitle">5 صفحات متكاملة تعرض هوية الشركة بشكل احترافي</p>
+
+            <div class="pages-grid">
+                <div class="page-card">
+                    <h3>الصفحة الرئيسية</h3>
+                    <p>تحتوي على Hero Section جذاب مع لوحة تحكم تفاعلية تعرض إحصائيات الشركة بشكل ديناميكي. كما تتضمن
+                        عرضاً مميزاً لعلامة شفزار التجارية مع قسم لآراء الشركاء والعملاء يعزز المصداقية.</p>
+                </div>
+                <div class="page-card">
+                    <h3>من نحن</h3>
+                    <p>صفحة شاملة تعرض مهمة الشركة ورؤيتها المستقبلية مع توضيح القيم الأساسية التي تقوم عليها. تتضمن
+                        Timeline تفاعلي يوثق مسيرة الشركة عبر السنوات، بالإضافة إلى قسم لفريق القيادة.</p>
+                </div>
+                <div class="page-card">
+                    <h3>علاماتنا التجارية</h3>
+                    <p>تعرض علامة شفزار بتفاصيل كاملة تشمل الرؤية والمنتجات والإنجازات. كما تحتوي على مساحات جاهزة
+                        لعلامتين تجاريتين قادمتين مع تصميم موحد واحترافي.</p>
+                </div>
+                <div class="page-card">
+                    <h3>خدماتنا</h3>
+                    <p>تستعرض 6 خدمات رئيسية بتصميم قابل للتوسع مستقبلاً، مع شرح تفصيلي لكل خدمة. تتضمن أيضاً عرضاً
+                        لمنهجية العمل في 4 خطوات واضحة تشرح كيفية تنفيذ المشاريع.</p>
+                </div>
+                <div class="page-card">
+                    <h3>تواصل معنا</h3>
+                    <p>نموذج تواصل احترافي متكامل مع التحقق من البيانات، مدمج مع خريطة Google Maps لعرض موقع الشركة.
+                        تحتوي أيضاً على قسم FAQ للأسئلة الشائعة لتسهيل التواصل.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">المميزات التقنية</h2>
+            <p class="section-subtitle">تفاصيل تقنية تجعل الموقع متميزاً واحترافياً</p>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">✨</div>
+                    <p>Splash Screen احترافي يظهر عند فتح الموقع لأول مرة</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <p>Page Transitions سلسة وناعمة بين جميع الصفحات</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <p>Scroll Animations على جميع العناصر لتجربة تفاعلية</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💬</div>
+                    <p>زر WhatsApp عائم للتواصل السريع مع الشركة</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⬆️</div>
+                    <p>زر Scroll to Top للعودة لأعلى الصفحة بسهولة</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <p>SEO محسّن لكل صفحة لظهور أفضل في محركات البحث</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">❌</div>
+                    <p>صفحة 404 احترافية مع توجيه سلس للصفحة الرئيسية</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <p>شعارات الشركة الحقيقية مدمجة (RBC + شفزار)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">ما يحتاج توفيره لإكمال الموقع</h2>
+            <p class="section-subtitle">بيانات ومحتوى مطلوب من الشركة لإطلاق الموقع بشكل نهائي</p>
+
+            <div class="requirements-list">
+                <ul>
+                    <li>البيانات الحقيقية لكامل الموقع</li>
+                    <li>تصفح الاقسام واخباري بأي تعديل مطلوب : حذف قسم او تعديل قسم او اضافة قسم جديد</li>
+                    <li>الإحصائيات الحقيقية للشركة (عدد العلامات التجارية، سنوات الخبرة، عدد الشركاء)</li>
+                    <li> شعارات العلامات التجارية القادمة بصيغة عالية الجودةأو شعارات العلامات السابقة </li>
+                    <li>رقم الواتساب الرسمي للشركة للتواصل المباشر</li>
+                    <li>صور إضافية للمشاريع والمنتجات إن وجدت</li>
+                    <li>أي محتوى نصي إضافي يرغب صاحب الشركة في إضافته</li>
+                    <li>معلومات التواصل الكاملة (البريد الإلكتروني، العنوان، أرقام الهواتف) اذا اردت تغيرها او اضافة شيء
+                        جديد</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>تم التطوير بواسطة</h3>
+            <p>ربيع غانم </p>
+            <!-- <p>تاريخ التسليم: <span id="delivery-date"></span></p> -->
+            <div class="footer-note">
+                <p>⚠️ جميع البيانات الحالية المعروضة في الموقع هي للعرض التوضيحي فقط وستُستبدل بالبيانات الحقيقية للشركة
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set delivery date
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('delivery-date').textContent = today.toLocaleDateString('ar-SA', options);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
